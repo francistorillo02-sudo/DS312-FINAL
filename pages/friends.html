@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teammates | Respawn Hub</title>
+    <link rel="stylesheet" href="../src/css/gmstyle.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">🎮 Respawn Hub</div>
+        <nav>
+            <a href="feed.html" class="nav-item">Feed</a>
+            <a href="profile.html" class="nav-item">Profile</a>
+            <a href="friends.html" class="nav-item active">Teammates</a>
+            <a href="../gamehub.html" class="btn btn-secondary btn-small">Logout</a>
+        </nav>
+    </header>
+
+    <main class="container main-layout">
+        <section class="feed-content">
+            <h2>Teammates Roster (78 Connected)</h2>
+            
+            <div class="search-bar post-creator" style="display: flex; gap: 10px;">
+                <input type="text" placeholder="Search for a Gamertag or Player ID..." style="flex-grow: 1;">
+                <button class="btn btn-primary">Search</button>
+            </div>
+
+            <div class="post friend-card">
+                <img src="../assets/img/omenprofile.jpg" alt="User Profile" class="post-pfp">
+                <div class="friend-info">
+                    <span class="gamertag">ShadowStriker47</span>
+                    <span class="post-meta">Main: Valorant | Rank: Gold II</span>
+                </div>
+                <button class="btn btn-secondary btn-small">View Profile</button>
+            </div>
+
+            <div class="post friend-card">
+                <img src="../assets/img/palwprofile.webp" alt="User Profile" class="post-pfp">
+                <div class="friend-info">
+                    <span class="gamertag">PixelPioneer</span>
+                    <span class="post-meta">Main: Palworld, Minecraft | Status: Online</span>
+                </div>
+                <button class="btn btn-secondary btn-small">View Profile</button>
+            </div>
+
+            <div class="post friend-card">
+                <img src="../assets/img/axeprofile.jpg" alt="User Profile" class="post-pfp" style="border-color: #f39c12;">
+                <div class="friend-info">
+                    <span class="gamertag">AxeMaster_XX</span>
+                    <span class="post-meta">Sent you a Teammate Request!</span>
+                </div>
+                <button class="btn btn-primary btn-small">Accept</button>
+                <button class="btn btn-secondary btn-small">Decline</button>
+            </div>
+
+        </section>
+
+        <aside class="sidebar">
+            <h3>Find New Squadmates</h3>
+            <ul class="trend-list">
+                <li>**Suggested Players:**</li>
+                <li>GamerGirl_Valkyrie</li>
+                <li>NoScope_Pro</li>
+                <li>RaidBoss_Killa</li>
+            </ul>
+            <button class="btn btn-primary btn-full-width">Connect with Discord</button>
+            <p style="margin-top: 15px; font-size: 0.8em; color: var(--color-text-muted);">Connect your chat platform to find verified teammates.</p>
+        </aside>
+    </main>
+    <script src="../src/js/main.js"></script>
+</body>
+</html>

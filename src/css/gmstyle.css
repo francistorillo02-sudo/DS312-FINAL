@@ -1,0 +1,521 @@
+/*
+    -------------------------------------------
+    Respawn Hub Stylesheet - style.css
+    Theme: Dark Mode / Neon Gaming Aesthetic
+    -------------------------------------------
+*/
+
+/* --- Base & Reset --- */
+:root {
+    --color-primary: #3498db; /* Blue */
+    --color-secondary: #e74c3c; /* Red/Error */
+    --color-background-dark: #1e1e1e;
+    --color-background-light: #2c3e50;
+    --color-text-light: #ecf0f1;
+    --color-text-muted: #bdc3c7;
+    --color-border: #444;
+    --font-stack: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-stack);
+    background-color: var(--color-background-dark);
+    color: var(--color-text-light);
+    line-height: 1.6;
+}
+
+a {
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.logo {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: var(--color-primary);
+    text-shadow: 0 0 5px var(--color-primary);
+}
+
+/* --- Utility Classes --- */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s, opacity 0.3s;
+}
+
+.btn-primary {
+    background-color: var(--color-primary);
+    color: var(--color-background-dark);
+}
+
+.btn-primary:hover {
+    background-color: #5daceb;
+}
+
+.btn-secondary {
+    background-color: var(--color-background-light);
+    color: var(--color-text-light);
+    border: 1px solid var(--color-border);
+}
+
+.btn-secondary:hover {
+    opacity: 0.8;
+}
+
+.btn-full-width {
+    width: 100%;
+    margin-top: 15px;
+}
+
+.btn-small {
+    padding: 5px 10px;
+}
+
+.message-area {
+    padding: 10px;
+    margin-top: 15px;
+    border-radius: 5px;
+    color: var(--color-text-light);
+    display: none; /* Hidden by default, shown by JS */
+}
+
+.message-success {
+    background-color: green;
+}
+
+.message-error {
+    background-color: var(--color-secondary);
+}
+
+/* --- Layout: Navbar --- */
+.navbar {
+    background-color: var(--color-background-light);
+    padding: 15px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--color-border);
+}
+
+.navbar nav a {
+    margin-left: 15px;
+    padding: 5px 10px;
+    border-radius: 3px;
+    transition: background-color 0.3s;
+}
+
+.nav-item:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    text-decoration: none;
+}
+
+.nav-item.active {
+    border-bottom: 2px solid var(--color-primary);
+    color: var(--color-primary);
+}
+
+/* --- Landing Page (`gamehub.html`) --- */
+.landing-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.hero {
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: url('../../assets/img/gamehubBG.jpg') no-repeat center center/cover;
+    position: relative;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.7); /* Dark overlay */
+}
+
+.hero-content {
+    position: relative;
+    z-index: 10;
+    padding: 40px;
+    max-width: 600px;
+}
+
+.hero h1 {
+    font-size: 3em;
+    margin-bottom: 10px;
+    color: var(--color-primary);
+    text-shadow: 0 0 10px rgba(52, 152, 219, 0.5);
+}
+
+.hero p {
+    font-size: 1.2em;
+    margin-bottom: 30px;
+}
+
+/* --- Auth Pages (`login.html`, `signup.html`) --- */
+.auth-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.auth-container {
+    background-color: var(--color-background-light);
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+    width: 100%;
+    max-width: 400px;
+}
+
+.auth-container h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: var(--color-text-light);
+}
+
+.auth-container .logo {
+    text-align: center;
+    display: block;
+    margin-bottom: 30px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-background-dark);
+    color: var(--color-text-light);
+    border-radius: 5px;
+    transition: border-color 0.3s;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+}
+
+.auth-footer {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 0.9em;
+}
+
+/* --- Feed Layout (`feed.html`) --- */
+.main-layout {
+    display: grid;
+    grid-template-columns: 3fr 1fr; /* Main content | Sidebar */
+    gap: 30px;
+    padding-top: 30px;
+}
+
+.feed-content {
+    grid-column: 1 / 2;
+}
+
+.sidebar {
+    grid-column: 2 / 3;
+    background-color: var(--color-background-light);
+    padding: 20px;
+    border-radius: 8px;
+    height: fit-content;
+}
+
+.sidebar h3 {
+    border-bottom: 1px solid var(--color-border);
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+    color: var(--color-primary);
+}
+
+.trend-list {
+    list-style: none;
+    margin-bottom: 30px;
+}
+
+.trend-list li {
+    padding: 5px 0;
+    color: var(--color-text-muted);
+}
+
+.ad-block {
+    background-color: rgba(231, 76, 60, 0.1); /* Light red background */
+    border: 1px solid var(--color-secondary);
+    padding: 15px;
+    border-radius: 5px;
+    text-align: center;
+}
+
+/* --- Post Creation & Posts --- */
+.post-creator {
+    background-color: var(--color-background-light);
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+}
+
+.post-creator textarea {
+    width: 100%;
+    min-height: 80px;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-background-dark);
+    color: var(--color-text-light);
+    resize: vertical;
+    border-radius: 5px;
+}
+
+#postButton {
+    float: right;
+}
+
+.post {
+    background-color: var(--color-background-light);
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    border: 1px solid var(--color-border);
+    clear: both; /* To clear the float on the post button */
+}
+
+.post-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.post-pfp {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    margin-right: 10px;
+    border: 2px solid var(--color-primary);
+    object-fit: cover;
+}
+
+.gamertag {
+    font-weight: bold;
+    color: var(--color-primary);
+    display: block;
+}
+
+.post-meta {
+    font-size: 0.85em;
+    color: var(--color-text-muted);
+}
+
+.post-body p {
+    margin-bottom: 15px;
+}
+
+.media-placeholder {
+    background-color: #333;
+    height: 200px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--color-text-muted);
+    border-radius: 5px;
+    margin-bottom: 15px;
+    font-style: italic;
+}
+
+.post-actions button {
+    background: none;
+    border: none;
+    color: var(--color-text-light);
+    padding: 5px 10px;
+    cursor: pointer;
+    margin-right: 15px;
+    transition: color 0.2s;
+}
+
+.post-actions button:hover {
+    color: var(--color-primary);
+}
+
+/* --- Profile Layout (`profile.html`) --- */
+.profile-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.profile-header {
+    background-color: var(--color-background-light);
+    padding: 30px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.profile-pfp-large {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 4px solid var(--color-primary);
+    object-fit: cover;
+}
+
+.profile-info h1 {
+    font-size: 2em;
+    margin-bottom: 5px;
+}
+
+.user-level {
+    display: block;
+    color: var(--color-text-muted);
+    margin-bottom: 10px;
+}
+
+.user-bio {
+    margin-bottom: 20px;
+    max-width: 600px;
+}
+
+.stats-grid {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 20px;
+}
+
+.stats-grid div {
+    text-align: center;
+    border-right: 1px solid var(--color-border);
+    padding-right: 30px;
+}
+
+.stats-grid div:last-child {
+    border-right: none;
+    padding-right: 0;
+}
+
+.stats-grid small {
+    display: block;
+    color: var(--color-text-muted);
+    margin-top: 2px;
+}
+
+.favorite-games h2, .user-posts h2 {
+    border-left: 5px solid var(--color-secondary);
+    padding-left: 10px;
+    margin-bottom: 20px;
+}
+
+.game-list {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.game-card {
+    background-color: var(--color-background-light);
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+    width: 120px;
+    transition: transform 0.2s;
+    border: 1px solid var(--color-border);
+}
+
+.game-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(52, 152, 219, 0.2);
+}
+
+.game-card img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin-bottom: 10px;
+}
+
+
+/* --- Friends/Teammates List Styles --- */
+
+.friend-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 20px;
+}
+
+.friend-card .post-pfp {
+    margin-right: 15px;
+    border: 2px solid var(--color-text-muted);
+}
+
+.friend-info {
+    flex-grow: 1;
+}
+
+/* Adjust button group for request simulation */
+.friend-card button:last-of-type {
+    margin-left: 10px; 
+}
+
+
+/* Responsive Design */
+@media (max-width: 800px) {
+    .main-layout {
+        grid-template-columns: 1fr; /* Stack main and sidebar */
+    }
+
+    .sidebar {
+        grid-column: 1 / 2;
+        order: -1; /* Move sidebar to the top on mobile */
+    }
+
+    .profile-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+    }
+
+    .stats-grid {
+        justify-content: center;
+        width: 100%;
+    }
+}

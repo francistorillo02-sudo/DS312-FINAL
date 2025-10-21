@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Main Feed | Respawn Hub</title>
+    <link rel="stylesheet" href="../src/css/gmstyle.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">🎮 Respawn Hub</div>
+        <nav>
+            <a href="feed.html" class="nav-item active">Feed</a>
+            <a href="profile.html" class="nav-item">Profile</a>
+            <a href="friends.html" class="nav-item">Teammates</a>
+            <a href="../gamehub.html" class="btn btn-secondary btn-small">Logout</a>
+        </nav>
+    </header>
+
+    <main class="container main-layout">
+        <aside class="sidebar">
+            <h3>Trending Quests</h3>
+            <ul class="trend-list">
+                <li>#TheFinalsClips</li>
+                <li>#NewGameReview</li>
+                <li>#LFG_DuoRank</li>
+            </ul>
+            <div class="ad-block">
+                <p>New Season Pass Available!</p>
+            </div>
+        </aside>
+
+        <section class="feed-content">
+            <div class="post-creator">
+                <textarea id="newPostContent" placeholder="What epic moment did you just have? Share a highlight..."></textarea>
+                <button id="postButton" class="btn btn-primary">Post Highlight</button>
+            </div>
+
+            <article class="post">
+                <div class="post-header">
+                    <img src="../assets/img/omenprofile.jpg" alt="User Profile" class="post-pfp">
+                    <div>
+                        <span class="gamertag">ShadowStriker47</span>
+                        <span class="post-meta">posted a clip in Valorant • 5m ago</span>
+                    </div>
+                </div>
+                <div class="post-body">
+                    <p>Clutch 1v5 ace on Ascent! The new agent is too broken, gotta love it. 🚀 #Valorant #Highlight</p>
+                    <div class="media-placeholder">[Video Player Placeholder: 1v5 Ace]</div>
+                </div>
+                <div class="post-actions">
+                    <button>👍 1.2K Upvotes</button>
+                    <button>💬 45 Comments</button>
+                    <button>🔄 Share</button>
+                </div>
+            </article>
+
+            <article class="post">
+                <div class="post-header">
+                    <img src="../assets/img/palwprofile.webp" alt="User Profile" class="post-pfp">
+                    <div>
+                        <span class="gamertag">PixelPioneer</span>
+                        <span class="post-meta">posted a review for Palworld • 2h ago</span>
+                    </div>
+                </div>
+                <div class="post-body">
+                    <p>**Palworld Review (Early Access):** It's surprisingly addictive. The crafting loop is solid, and exploring with my team of Pals is great. 8/10, needs better optimization though! 🛠️</p>
+                </div>
+                <div class="post-actions">
+                    <button>👍 890 Upvotes</button>
+                    <button>💬 112 Comments</button>
+                    <button>🔄 Share</button>
+                </div>
+            </article>
+        </section>
+    </main>
+    <script src="../src/js/main.js"></script>
+</body>
+</html>

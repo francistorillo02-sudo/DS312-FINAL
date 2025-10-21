@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | Respawn Hub</title>
+    <link rel="stylesheet" href="../src/css/gmstyle.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">🎮 Respawn Hub</div>
+        <nav>
+            <a href="feed.html" class="nav-item">Feed</a>
+            <a href="profile.html" class="nav-item active">Profile</a>
+            <a href="friends.html" class="nav-item">Teammates</a>
+            <a href="../gamehub.html" class="btn btn-secondary btn-small">Logout</a>
+        </nav>
+    </header>
+
+    <main class="container profile-layout">
+        <section class="profile-header">
+            <img src="../assets/img/ProfilePic.png" alt="My Profile Picture" class="profile-pfp-large">
+            <div class="profile-info">
+                <h1 id="userGamertag">CyberSlayer_01</h1>
+                <span class="user-level">Rank: **Diamond III** | Level: **99**</span>
+                <p class="user-bio">Main tank/support for hire. Always looking for clean comms and late-night raids. 🔥</p>
+                <div class="stats-grid">
+                    <div>**3.4K** <small>Upvotes Received</small></div>
+                    <div>**142** <small>Posts Shared</small></div>
+                    <div>**78** <small>Teammates</small></div>
+                </div>
+                <button class="btn btn-secondary">Edit Profile</button>
+            </div>
+        </section>
+        
+        <section class="favorite-games">
+            <h2>Game Arsenal</h2>
+            <div class="game-list">
+                <div class="game-card">
+                    <img src="../assets/img/ValorantIcon.webp" alt="Valorant Icon">
+                    <span>Valorant</span>
+                </div>
+                <div class="game-card">
+                    <img src="../assets/img/ElderRing.avif" alt="Elden Ring Icon">
+                    <span>Elden Ring</span>
+                </div>
+                <div class="game-card">
+                    <img src="../assets/img/ApexLegends.jfif" alt="Apex Legends Icon">
+                    <span>Apex Legends</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="user-posts">
+            <h2>Highlights & Reviews</h2>
+            <article class="post">
+                <div class="post-body">
+                    <p>Just finished a 100% run of Elden Ring. Best open-world experience, hands down. Took 180 hours! 💀</p>
+                </div>
+                <div class="post-actions">
+                    <button>👍 450 Upvotes</button>
+                    <button>💬 22 Comments</button>
+                </div>
+            </article>
+            <article class="post">
+                <div class="post-body">
+                    <div class="media-placeholder">[Image Placeholder: Victory Screen]</div>
+                    <p>New personal best for Apex damage! Getting closer to Predator rank. Who wants to run some trios tonight? #ApexLegends #LFG</p>
+                </div>
+                <div class="post-actions">
+                    <button>👍 210 Upvotes</button>
+                    <button>💬 15 Comments</button>
+                </div>
+            </article>
+        </section>
+    </main>
+    <script src="../src/js/main.js"></script>
+</body>
+</html>
