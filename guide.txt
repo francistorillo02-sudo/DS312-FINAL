@@ -1,0 +1,20 @@
+Backend Setup
+
+1. Install Requirements: Open a terminal in your project folder and run: pip install fastapi uvicorn sqlmodel
+
+2. Start the Server: Navigate to the /back folder and run: uvicorn main:app --reload 
+
+
+Frontend Setup
+
+Use a Local Server:
+
+1. VS Code users: Install the "Live Server" extension.
+
+2. open the folder "front" in VS code.
+
+3. click "Go Live" in the bottom right.
+
+4.Create an Account
+
+5.Login
